@@ -26,13 +26,6 @@ app.use(cookieParser())
 app.use("/api/v1/auth",authRoutes)
 app.use("/api/v1/message",messageRoutes)
 
-if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "../client/dist")))
-  app.get("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "../client/dist/index.html"))
-  })
-}
-
 server.listen(PORT,()=>{
     console.log(`Server is runing on port ${PORT}`)
     connectDB()
